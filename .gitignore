@@ -1,0 +1,12 @@
+venv/
+__pycache__/
+*.pyc
+
+# Model rembg yang diunduh otomatis
+*.onnx
+
+# Hook runtime GitHub Copilot modernize
+.github/modernize/
+
+# Hasil olahan lokal
+output/
