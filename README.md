@@ -1,7 +1,7 @@
 # Background Remover AI
 
 Aplikasi web untuk menghapus background gambar secara otomatis menggunakan AI
-(model BRIA RMBG 2.0 via [rembg](https://github.com/danielgatis/rembg)),
+(model U²-Net via [rembg](https://github.com/danielgatis/rembg)),
 dibangun dengan Streamlit.
 
 ## Fitur
@@ -24,10 +24,9 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Catatan: run pertama membutuhkan internet karena model BRIA RMBG (~1 GB)
+Catatan: run pertama membutuhkan internet karena model U²-Net (~176 MB)
 diunduh otomatis oleh rembg, kemudian disimpan di cache lokal
-(`~/.rembg/models/`). Proses pertama juga butuh RAM cukup besar
-(±3 GB saat inference).
+(`~/.rembg/models/`).
 
 ## Deploy
 
@@ -47,4 +46,4 @@ dijalankan di mesin sendiri.
 
 ## Tech Stack
 
-Python · Streamlit · rembg (BRIA RMBG 2.0) · Pillow
+Python · Streamlit · rembg (U²-Net) · Pillow

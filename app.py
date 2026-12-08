@@ -2,7 +2,7 @@
 import base64
 import streamlit as st
 from pathlib import Path
-from rembg import remove
+from rembg import remove, new_session
 from PIL import Image
 from io import BytesIO
 
@@ -726,10 +726,16 @@ def resize_image(image):
     return image.resize(new_size, Image.LANCZOS)
 
 
+@st.cache_resource(show_spinner=False)
+def get_session():
+
+    return new_session("u2net")
+
+
 @st.cache_data(show_spinner=False)
 def remove_background(image_bytes):
 
-    return remove(image_bytes)
+    return remove(image_bytes, session=get_session())
 
 
 # ==========================================
@@ -1423,7 +1429,7 @@ st.markdown("""
         <div class="step-num">02 · PROSES</div>
         <div class="step-title">AI memisahkan objek</div>
         <div class="step-desc">
-            Model AI (BRIA RMBG) menghapus latar belakang
+            Model AI (U²-Net) menghapus latar belakang
             secara otomatis — tanpa seleksi manual.
         </div>
     </div>
@@ -1482,14 +1488,14 @@ st.markdown("""
 
 <details class="faq">
     <summary>Bagaimana AI menghapus background?</summary>
-    <p>Model AI BRIA RMBG 2.0 (via rembg) memisahkan objek utama
+    <p>Model AI U²-Net (via rembg) memisahkan objek utama
     dari latar belakang secara otomatis, tanpa perlu
     seleksi manual.</p>
 </details>
 
 <details class="faq">
     <summary>Kenapa proses pertama lebih lama?</summary>
-    <p>Model AI (~1 GB) diunduh sekali saat aplikasi
+    <p>Model AI (~176 MB) diunduh sekali saat aplikasi
     pertama kali berjalan. Gambar yang sama juga
     di-cache, sehingga proses berikutnya lebih cepat.</p>
 </details>
